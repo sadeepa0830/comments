@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Master SL - Ultimate Exam Countdown</title>
+    <meta name="description" content="Sri Lanka's Best Exam Countdown & Study Companion">
+    <meta name="theme-color" content="#050510">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader-content">
+            <svg class="loader-svg" viewBox="0 0 100 100">
+                <circle class="loader-circle-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="loader-circle" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div class="loader-text">Exam Master SL</div>
+        </div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div id="snowflakes" class="snow-container"></div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Exam Master</span>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" onclick="window.toggleThemePanel()" aria-label="Theme">
+                    <i class="fas fa-palette"></i>
+                </button>
+                <div class="profile-trigger" onclick="window.toggleProfile()">
+                    <img id="currentAvatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=student" alt="Profile">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        
+        <!-- Hero Section: Countdown -->
+        <section class="hero-section glass-card">
+            <div class="exam-badge" id="examBadge">
+                <span id="examBadgeText">Loading...</span>
+            </div>
+            
+            <div class="countdown-container">
+                <div class="time-block">
+                    <div class="time-value" id="days">00</div>
+                    <div class="time-label">Days</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-block">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-block">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">Mins</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-block">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">Secs</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exam Selector -->
+        <section class="exam-selector">
+            <h2 class="section-title">Select Your Exam</h2>
+            <div class="exam-grid" id="examGrid">
+                <!-- Exam buttons injected by JS -->
+            </div>
+        </section>
+
+        <!-- Tools Grid -->
+        <div class="tools-grid">
+            
+            <!-- Daily Quote -->
+            <div class="glass-card quote-card">
+                <div class="card-header">
+                    <i class="fas fa-quote-left"></i>
+                    <h3>Daily Motivation</h3>
+                </div>
+                <p id="dailyQuote" class="quote-text">Loading inspiration...</p>
+                <div class="quote-actions">
+                    <button class="sm-btn" onclick="window.shareOn('whatsapp')">
+                        <i class="fab fa-whatsapp"></i> Share
+                    </button>
+                </div>
+            </div>
+
+            <!-- Study Timer -->
+            <div class="glass-card timer-card">
+                <div class="card-header">
+                    <i class="fas fa-clock"></i>
+                    <h3>Study Timer</h3>
+                </div>
+                <div class="timer-display-wrapper">
+                    <svg class="timer-progress-svg" viewBox="0 0 200 200">
+                        <circle class="timer-bg" cx="100" cy="100" r="90"></circle>
+                        <circle id="timerProgress" class="timer-progress" cx="100" cy="100" r="90"></circle>
+                    </svg>
+                    <div class="timer-text" id="timerDisplay">25:00</div>
+                </div>
+                <div class="timer-controls">
+                    <button id="startBtn" class="neon-btn" onclick="window.startTimer()">Start Focus</button>
+                    <button id="pauseBtn" class="neon-btn warning" style="display: none;" onclick="window.pauseTimer()">Pause</button>
+                    <button class="icon-btn-outline" onclick="window.resetTimer()">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Assistant -->
+            <div class="glass-card ai-card">
+                <div class="card-header">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Assistant</h3>
+                </div>
+                <div class="chat-box" id="aiChatBox">
+                    <div class="ai-message ai-message-bot">
+                        <div class="message-content">Hi! I can help you plan your studies. Ask me anything! 🤖</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="aiInput" placeholder="Ask a question..." autocomplete="off">
+                    <button class="send-btn" onclick="window.sendAIMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-footer">
+        <p>© 2026 Exam Master SL. Built for Students.</p>
+        <div class="footer-links">
+            <a href="#" onclick="window.showAbout()">About</a>
+            <a href="#" onclick="window.showPrivacy()">Privacy</a>
+            <a href="admin.html">Admin</a>
+        </div>
+    </footer>
+
+    <!-- Modals / Panels -->
+
+    <!-- Theme Panel -->
+    <div id="themePanel" class="side-panel">
+        <div class="panel-header">
+            <h3>Customize Theme</h3>
+            <button class="close-btn" onclick="window.toggleThemePanel()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="panel-content">
+            <div class="theme-options">
+                <button class="theme-btn active" onclick="window.setTheme('default')" style="--t-color: #00f3ff;">Neon Blue</button>
+                <button class="theme-btn" onclick="window.setTheme('purple')" style="--t-color: #bd00ff;">Cyber Purple</button>
+                <button class="theme-btn" onclick="window.setTheme('gold')" style="--t-color: #ffd700;">Royal Gold</button>
+                <button class="theme-btn" onclick="window.setTheme('green')" style="--t-color: #00ff9d;">Matrix Green</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Panel -->
+    <div id="profilePanel" class="side-panel">
+        <div class="panel-header">
+            <h3>My Profile</h3>
+            <button class="close-btn" onclick="window.toggleProfile()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="panel-content center-content">
+            <div class="avatar-edit">
+                <img id="panelAvatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=student" alt="Avatar">
+                <button class="refresh-avatar" onclick="window.changeAvatar()">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+            <div class="input-group">
+                <label>Your Name</label>
+                <input type="text" id="userName" placeholder="Enter your name">
+            </div>
+            <button class="neon-btn full-width" onclick="window.saveProfile()">Save Profile</button>
+        </div>
+    </div>
+
+    <!-- Persistent Notification Popup -->
+    <div id="persistentPopup" class="popup-overlay" style="display: none;">
+        <div class="popup-card glass-card">
+            <button class="popup-close" onclick="window.closePopup()"><i class="fas fa-times"></i></button>
+            <div class="popup-content">
+                <div id="popupImage" class="popup-image-container" style="display: none;">
+                    <img id="popupImg" src="" alt="Notification">
+                </div>
+                <h3 id="popupTitle">Notification Title</h3>
+                <p id="popupMessage">Notification message goes here...</p>
+                <div id="popupButtons" class="popup-actions" style="display: none;">
+                    <a id="popupPdfBtn" href="#" class="neon-btn" download>
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW failed', err));
+            });
+        }
+    </script>
+</body>
+</html>

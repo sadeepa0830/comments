@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Exam Master SL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> <!-- Reusing main styles for consistency -->
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Login Section -->
+    <section id="loginSection" class="login-container">
+        <div class="glass-card login-card">
+            <div class="login-header">
+                <i class="fas fa-shield-alt"></i>
+                <h2>Admin Access</h2>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="adminEmail" placeholder="admin@example.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="adminPassword" placeholder="••••••••">
+            </div>
+            <button class="neon-btn full-width" onclick="window.adminLogin()">Login Dashboard</button>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection" class="dashboard-container" style="display: none;">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar glass-card">
+            <div class="sidebar-header">
+                <i class="fas fa-rocket"></i>
+                <span>Control Center</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" onclick="showTab('exams')"><i class="fas fa-calendar-alt"></i> Exams</button>
+                <button class="nav-btn" onclick="showTab('notifications')"><i class="fas fa-bell"></i> Notifications</button>
+                <button class="nav-btn" onclick="showTab('quotes')"><i class="fas fa-quote-right"></i> Quotes</button>
+                <button class="nav-btn" onclick="showTab('settings')"><i class="fas fa-cogs"></i> Site Effects</button>
+            </nav>
+            <button class="logout-btn" onclick="window.logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            
+            <!-- Stats Row -->
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <h3>Total Exams</h3>
+                    <div class="stat-value" id="totalExams">0</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>Active Alerts</h3>
+                    <div class="stat-value" id="totalNotifs">0</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>Quotes</h3>
+                    <div class="stat-value" id="totalQuotes">0</div>
+                </div>
+            </div>
+
+            <!-- Tab: Exams -->
+            <div id="tab-exams" class="tab-content active">
+                <div class="glass-card content-card">
+                    <div class="card-header-row">
+                        <h3>Manage Exams</h3>
+                        <button class="sm-btn" onclick="clearExamForm()"><i class="fas fa-plus"></i> New</button>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <input type="text" id="examName" placeholder="Batch Name (e.g. 2025 A/L)">
+                        <input type="text" id="examYear" placeholder="Year">
+                        <input type="text" id="examType" placeholder="Type (A/L or O/L)">
+                        <input type="datetime-local" id="examDate">
+                        <input type="text" id="examIcon" placeholder="Icon (emoji)">
+                        <input type="color" id="examColor" value="#00f3ff">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="examFeatured">
+                            <label for="examFeatured">Featured Exam</label>
+                        </div>
+                        <button class="neon-btn" onclick="window.saveExam()">Save Exam</button>
+                    </div>
+
+                    <div id="examList" class="list-container">
+                        <!-- Exam Items Here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Notifications -->
+            <div id="tab-notifications" class="tab-content">
+                <div class="glass-card content-card">
+                    <h3>Send Notification</h3>
+                    <div class="form-stack">
+                        <input type="text" id="notifTitle" placeholder="Title">
+                        <textarea id="notifMessage" rows="3" placeholder="Message content..."></textarea>
+                        
+                        <div class="file-inputs">
+                            <label>Image (Optional): <input type="file" id="notifImage" accept="image/*"></label>
+                            <label>PDF (Optional): <input type="file" id="notifPDF" accept="application/pdf"></label>
+                        </div>
+
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="showUntilDismissed">
+                            <label for="showUntilDismissed">Show until dismissed (Persistent)</label>
+                        </div>
+                        
+                        <button class="neon-btn" onclick="window.saveNotification()">Push Notification</button>
+                    </div>
+
+                    <div id="notifList" class="list-container"></div>
+                </div>
+            </div>
+
+            <!-- Tab: Quotes -->
+            <div id="tab-quotes" class="tab-content">
+                <div class="glass-card content-card">
+                    <h3>Daily Quotes</h3>
+                    <div class="form-stack">
+                        <textarea id="quoteText" rows="2" placeholder="Motivational Quote..."></textarea>
+                        <input type="text" id="quoteAuthor" placeholder="Author (Optional)">
+                        <select id="quoteCategory">
+                            <option value="motivation">Motivation</option>
+                            <option value="study">Study Tips</option>
+                            <option value="life">Life</option>
+                        </select>
+                        <button class="neon-btn" onclick="window.saveQuote()">Add Quote</button>
+                    </div>
+                    <div id="quoteList" class="list-container"></div>
+                </div>
+            </div>
+
+            <!-- Tab: Settings (Seasonal Effects) -->
+            <div id="tab-settings" class="tab-content">
+                <div class="glass-card content-card">
+                    <h3>Site Effects & Settings</h3>
+                    <p class="helper-text">Toggle special visual effects for the main website.</p>
+                    
+                    <div class="settings-list">
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>❄️ Snow Effect</h4>
+                                <p>Falling snow animation for December/Christmas.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggleSnow" onchange="window.updateSetting('snow_effect', this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>🎊 Confetti Effect</h4>
+                                <p>Celebratory confetti for exam results or New Year.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggleConfetti" onchange="window.updateSetting('confetti_effect', this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </section>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Simple tab switcher
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById('tab-' + tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        function clearExamForm() {
+            document.getElementById('examName').value = '';
+            document.getElementById('examYear').value = '';
+            document.getElementById('examType').value = '';
+            document.getElementById('examDate').value = '';
+            document.getElementById('examIcon').value = '';
+        }
+    </script>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
